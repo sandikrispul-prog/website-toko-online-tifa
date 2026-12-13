@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanggar Tifa Fakfak - Alat Musik & Atribut Adat Papua Barat</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root { --coklat:#7A3E1D; --kuning:#E8A020; --hitam:#1A120B; --krem:#FFF8ED; }
+    body { font-family: 'Segoe UI', sans-serif; background: var(--krem); }
+    .navbar { background: var(--hitam) !important; }
+    .hero { background: linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)), url("logo-pala.jpeg"); background-size:cover; background-position:center; color:white; padding:110px 0 80px; }
+    .btn-kuning { background: var(--kuning); color:#000; font-weight:700; border:none; padding:12px 28px; border-radius:30px; }
+    .btn-kuning:hover { background:#ffbd2e; color:#000; }
+    .badge-adat { background: var(--kuning); color:#000; font-weight:700; padding:7px 14px; border-radius:20px; font-size:12px; }
+    .card-produk { border:none; border-radius:18px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.08); transition:.3s; height:100%; }
+    .card-produk:hover { transform:translateY(-6px); }
+    .card-produk img { height:230px; object-fit:cover; }
+    .img-full {object-fit: contain !important; background: white !important; padding: 12px; height: 260px; width: 100%;}   
+    .img-noken { object-fit: contain !important;background: #fff; padding: 10px;}
+    .harga { color:var(--coklat); font-weight:800; font-size:1.25rem; }
+    .harga-coret { text-decoration:line-through; color:#999; font-size:0.9rem; }
+    .section-judul { font-weight:800; } #produk {padding-top: 70px; padding-bottom: 70px;}
+    .kotak-sanggar { background: var(--coklat); color:white; border-radius:20px; padding:35px; }
+    .footer { background:#111; color:#ccc; }
+    .wa-float { position:fixed; bottom:20px; right:20px; background:#25D366; color:white; width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; z-index:99; box-shadow:0 5px 20px rgba(0,0,0,0.3); text-decoration:none; }
+    /* DARK MODE */
+body.dark-mode {
+  background-color: #1a1a1a !important;
+  color: white !important;
+}
+
+body.dark-mode .card {
+  background-color: #2b2b2b !important;
+  color: white !important;
+  border-color: #444 !important;
+}
+
+body.dark-mode .bg-white,
+body.dark-mode .bg-light {
+  background-color: #2b2b2b !important;
+  color: white !important;
+}
+
+body.dark-mode .text-dark {
+  color: white !important;
+}
+
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+  background-color: #333 !important;
+  color: white !important;
+  border-color: #555 !important;
+}
+
+/* Biar deskripsi kelihatan di Dark Mode */
+body.dark-mode .text-muted,
+body.dark-mode .text-secondary,
+body.dark-mode .card-text,
+body.dark-mode small,
+body.dark-mode p {
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .card-title {
+  color: white !important;
+}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">SANGGAR TIFA ARONG-ARONG</a>
+    <button class="btn btn-warning position-relative" data-bs-toggle="modal" data-bs-target="#modalKeranjang">
+  🛒 Keranjang
+  <button class="btn btn-dark" id="tombolDarkMode" onclick="gantiTema()">🌙 Dark</button>
+  <span id="jumlahKeranjang" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+</button>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#home">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="#produk">Produk</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sanggar">Sanggar Kami</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pesan">Pesan</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="home" class="hero text-center">
+  <div class="container">
+    <span class="badge-adat"> ASLI BUATAN TANGAN ANAK MBAHAM </span>
+    <h1 class="display-4 fw-bold mt-3">Tifa & Atribut Adat<br>Fakfak, Papua Barat</h1>
+    <p class="lead mt-3 mx-auto" style="max-width:650px;">Dari tangan anak sanggar, untuk masyarakat adat Fakfak dan Papua. Bunyi tifa yang asli, ukiran yang bercerita, dan atribut adat yang dibuat dengan hati.</p>
+    <div class="mt-4">
+      <a href="#produk" class="btn btn-kuning me-2">Lihat Produk <i class="bi bi-arrow-down"></i></a>
+      <a href="https://wa.me/08214913053" target="_blank" class="btn btn-outline-light rounded-pill px-4 py-2 fw-bold">Chat Sanggar</a>
+    </div>
+  </div>
+</header>
+
+
+<!-- PRODUK -->
+<section id="produk" class="container pb-5">
+  <div class="d-flex justify-content-between align-items-end mb-4">
+    <div><h2 class="section-judul">Produk Unggulan</h2><p class="text-muted mb-0">Semua dibuat langsung di Sanggar arong-arong Fakfak Papua Barat</p></div>
+    <span class="badge bg-success">Stok Ready</span>
+  </div>
+  <div class="row g-4">
+
+    <!-- Produk 1 -->
+    <div class="col-md-4">
+      <div class="card card-produk">
+        <img src="tifa-besar.jpeg" class="img-full" alt="Tifa Besar">
+        <div class="card-body">
+          <span class="badge bg-warning text-dark"></span>
+          <h5 class="fw-bold mt-2">Tifa Besar/titir</h5>
+          <p class="text-muted small">Kayu pilihan, kulit rusa asli, ukiran motif Fakfak. Bunyi nyaring & dalam. Cocok untuk sanggar & pentas.</p>
+          <p><span class="harga">Rp 2.000.000</span></p>
+          <div class="d-flex gap-2"><button class="btn btn-warning w-100" onclick="tambahKeranjang('Tifa Besar', 2000000)">+ Tambah Keranjang</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Produk 2 -->
+    <div class="col-md-4">
+      <div class="card card-produk">
+        <img src="tifa-kecil.jpeg" class="img-full" alt="Tifa Kecil">
+        <div class="card-body">
+          <span class="badge bg-info"></span>
+          <h5 class="fw-bold mt-2">Tifa Kecil/tumyor</h5>
+          <p class="text-muted small">Ringan, mudah dibawa, cocok untuk latihan anak-anak dan oleh-oleh khas Papua Barat.</p>
+          <p><span class="harga">Rp 1.500.000</span></p>
+          <div class="d-flex gap-2"><button class="btn btn-warning w-100" onclick="tambahKeranjang('Tifa Kecil', 1500000)">+ Tambah Keranjang</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Produk 3 -->
+    <div class="col-md-4">
+      <div class="card card-produk">
+        <img src="hakma.jpeg" alt="Mahkota">
+        <div class="card-body">
+          <span class="badge bg-danger"></span>
+          <h5 class="fw-bold mt-2">Mahkota Cenderawasih (HAKMA)</h5>
+          <p class="text-muted small">Bulu cenderawasih sintetis premium, manik-manik, dan hiasan khas Fakfak. Untuk tari & foto adat.</p>
+          <p><span class="harga">Rp 500.000</span></p>
+          <div class="d-flex gap-2"><button class="btn btn-warning w-100" onclick="tambahKeranjang('Mahkota Cenderawasih', 500000)">+ Tambah Keranjang</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Produk 4 -->
+    <div class="col-md-4">
+      <div class="card card-produk">
+        <img src="noken-pria.jpeg" class="img-noken" alt="Noken Pria">
+        <div class="card-body">
+          <h5 class="fw-bold mt-2">Noken Pria (TIMBIOM)</h5>
+          <p class="text-muted small">Dirajut tangan mama-mama Fakfak. Kuat, bisa untuk tas & gantungan.</p>
+          <p><span class="harga">Rp 200.000</span></p>
+          <div class="d-flex gap-2"><button class="btn btn-warning w-100" onclick="tambahKeranjang('Noken Pria', 200000)">+ Tambah Keranjang</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Produk 5 -->
+    <div class="col-md-4">
+      <div class="card card-produk">
+        <img src="noken-wanita.jpeg" alt="Noken Wanita">
+        <div class="card-body">
+          <h5 class="fw-bold mt-2">Noken Wanita(KABARI)</h5>
+          <p class="text-muted small">Dirajut tangan mama-mama Fakfak. kuat, bisa Untuk tas & gantungan</p>
+          <p><span class="harga">Rp 200.000</span></p>
+          <div class="d-flex gap-2"><button class="btn btn-warning w-100" onclick="tambahKeranjang('Noken Wanita', 200000)">+ Tambah Keranjang</button></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SANGGAR -->
+<section id="sanggar" class="container pb-5">
+  <div class="kotak-sanggar row align-items-center">
+    <div class="col-md-7"><h2 class="fw-bold">Dari Sanggar, Untuk Budaya</h2><p> Kami anak-anak sanggar arong-arong di Fakfak Papua Barat yang setiap sore latihan tifa, menari, dan mengukir. Setiap produk yang kamu beli, membantu kami tetap latihan, beli alat baru, dan ikut lomba ke luar daerah.</p><ul><li>✅ Dibuat langsung oleh anak sanggar arong-arong</li><li>✅ Kayu legal & kulit asli / sintetis premium</li><li>✅ Bisa request nama & ukiran khusus</li><li>✅ Kirim ke seluruh wilayah Fakfak dan di luar Fakfak</li></ul><a href="https://wa.me/08214913053" target="_blank" class="btn btn-light fw-bold rounded-pill px-4">Kenalan Sama Sanggar →</a></div>
+    <div class="col-md-5 mt-4 mt-md-0"><img src="kumpulan-tifa.jpeg" class="img-fluid rounded-4" alt="Sanggar"></div>
+  </div>
+</section>
+
+
+<!-- FORM PESAN -->
+<section id="pesan" class="container pb-5">
+  <div class="row justify-content-center"><div class="col-md-8">
+    <div class="bg-white p-4 p-md-5 rounded-4 shadow">
+      <h3 class="fw-bold text-center">Form Pesan Cepat</h3><p class="text-center text-muted">Isi ini, nanti langsung kebuka WhatsApp kami otomatis</p>
+      <form onsubmit="pesanWA(event)">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Nama Kamu</label><input id="nama" class="form-control" placeholder="Contoh: Andi" required></div>
+          <div class="col-md-6"><label class="form-label">Pilih Produk</label><select id="produk" class="form-select"><option>Tifa Besar (Titir) - Rp 2.000.000</option><option>Tifa Kecil Anak (Tumyor) - Rp 1.500.000</option><option>Mahkota Cenderawasih (HAKMA) - Rp 500.000</option><option>Noken Wanita (KABARI) - Rp 200.000</option><option>Noken Pria (TIMBIOM) - Rp 200.000</option></select></div>
+          <div class="col-md-6"><label class="form-label">Jumlah</label><input id="jumlah" type="number" value="1" min="1" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label">Kota / Alamat Kirim</label><input id="alamat" class="form-control" placeholder="Contoh: Fakfak, Papua Barat" required></div>
+          <div class="col-12"><label class="form-label">Catatan</label><textarea id="catatan" class="form-control" rows="2" placeholder="Contoh: Ukiran nama saya..."></textarea></div>
+          <div class="col-12"><button class="btn btn-success w-100 py-3 fw-bold rounded-pill"><i class="bi bi-whatsapp"></i> KIRIM PESANAN LEWAT WHATSAPP</button></div>
+        </div>
+      </form>
+    </div>
+  </div></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer py-4"><div class="container text-center"><h5 class="text-white fw-bold">SANGGAR TIFA ARONG-ARONG</h5><p class="mb-1">Jl. Sanggar Budaya, Fakfak - Papua Barat | WA: 0812-3456-7890 | IG: @sanggartifafakfak</p><small>© 2026 Sanggar Tifa Fakfak - Dibuat oleh Anak Sanggar untuk Tugas Pemrograman Web. Melestarikan Budaya Papua Barat.</small></div></footer>
+
+<a href="https://wa.me/08214913053" target="_blank" class="wa-float"><i class="bi bi-whatsapp"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function pesanWA(event) {
+  event.preventDefault();
+
+  let nama = document.getElementById("nama").value.trim();
+  let produk = document.getElementById("produk").value;
+  let jumlah = document.getElementById("jumlah").value;
+  let alamat = document.getElementById("alamat").value.trim();
+  let catatan = document.getElementById("catatan").value.trim();
+
+  // VALIDASI
+  if (nama === "") {
+    alert("Nama kamu wajib diisi dulu ya!");
+    return false;
+  }
+  if (nama.length < 3) {
+    alert("Nama minimal 3 huruf ya!");
+    return false;
+  }
+  if (produk === "" || produk === "Pilih Produk") {
+    alert("Silakan pilih produk dulu!");
+    return false;
+  }
+  if (jumlah === "" || jumlah < 1) {
+    alert("Jumlah minimal 1 ya!");
+    return false;
+  }
+  if (alamat === "") {
+    alert("Kota / Alamat Kirim wajib diisi dulu ya!");
+    return false;
+  }
+
+  // POP-UP KONFIRMASI
+  let yakin = confirm("Yakin mau pesan " + produk + " jumlah " + jumlah + " atas nama " + nama + "?");
+  if (!yakin) {
+    return false;
+  }
+
+  // Kalau sudah yakin, baru kirim ke WA
+  let pesan = "Halo Sanggar Tifa Fakfak, saya " + nama + " mau pesan " + produk + " jumlah " + jumlah + ". Alamat: " + alamat + ". Catatan: " + catatan;
+  window.open("https://wa.me/628214913053?text=" + encodeURIComponent(pesan), "_blank");
+}
+
+function formatRupiah(angka) {
+  return "Rp " + angka.toLocaleString("id-ID");
+}
+
+function tambahKeranjang(nama, harga) {
+  keranjang.push({ nama: nama, harga: harga });
+  updateKeranjang();
+  alert(nama + " berhasil masuk keranjang!");
+}
+
+function updateKeranjang() {
+  let list = document.getElementById("isiKeranjang");
+  let total = 0;
+  list.innerHTML = "";
+
+  if (keranjang.length === 0) {
+    list.innerHTML = "<li class='list-group-item text-center'>Keranjang masih kosong</li>";
+  }
+
+  keranjang.forEach((item, index) => {
+    total += item.harga;
+    list.innerHTML += `
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        ${item.nama}
+        <span>
+          ${formatRupiah(item.harga)}
+          <button class="btn btn-sm btn-danger ms-2" onclick="hapusItem(${index})">X</button>
+        </span>
+      </li>`;
+  });
+
+  document.getElementById("totalHarga").innerText = formatRupiah(total);
+  document.getElementById("jumlahKeranjang").innerText = keranjang.length;
+}
+
+function hapusItem(index) {
+  keranjang.splice(index, 1);
+  updateKeranjang();
+}
+
+function kosongkanKeranjang() {
+  keranjang = [];
+  updateKeranjang();
+}
+
+function checkoutWA() {
+  if (keranjang.length === 0) {
+    alert("Keranjang masih kosong, pilih produk dulu ya!");
+    return;
+  }
+  let pesan = "Halo Sanggar Tifa Fakfak, saya mau pesan:\n";
+  let total = 0;
+  keranjang.forEach((item) => {
+    pesan += "- " + item.nama + " : " + formatRupiah(item.harga) + "\n";
+    total += item.harga;
+  });
+  pesan += "Total: " + formatRupiah(total);
+  window.open("https://wa.me/628214913053?text=" + encodeURIComponent(pesan), "_blank");
+}
+
+function gantiTema() {
+  let body = document.body;
+  let tombol = document.getElementById("tombolDarkMode");
+  
+  body.classList.toggle("dark-mode");
+
+  if (body.classList.contains("dark-mode")) {
+    tombol.innerHTML = "☀️ Light";
+    tombol.className = "btn btn-light";
+    localStorage.setItem("tema", "gelap");
+  } else {
+    tombol.innerHTML = "🌙 Dark";
+    tombol.className = "btn btn-dark";
+    localStorage.setItem("tema", "terang");
+  }
+}
+
+// Biar kalau di-refresh, temanya tetap ingat
+if (localStorage.getItem("tema") === "gelap") {
+  document.body.classList.add("dark-mode");
+  document.getElementById("tombolDarkMode").innerHTML = "☀️ Light";
+}
+
+</script>
+<!-- MODAL KERANJANG -->
+<div class="modal fade" id="modalKeranjang" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Keranjang Belanja</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul id="isiKeranjang" class="list-group mb-3"></ul>
+        <h5>Total: <span id="totalHarga">Rp 0</span></h5>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="kosongkanKeranjang()">Kosongkan</button>
+        <button class="btn btn-success" onclick="checkoutWA()">Checkout ke WA</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>  
